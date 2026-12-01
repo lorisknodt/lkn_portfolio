@@ -185,7 +185,7 @@
 
       <a class="tile tile--gh spot reveal" href="{{ contact.github }}" target="_blank" rel="noopener">
         <p class="tile-label">On GitHub</p>
-        <p class="big-num"><span data-count="10">10</span>+</p>
+        <p class="big-num"><span data-count="20">20</span>+</p>
         <p class="tile-caption">Projects &amp; repositories</p>
         <span class="tile-arrow" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
@@ -378,7 +378,7 @@
     <div class="modal-visual modal-screens">
       <div class="screens" tabindex="0" role="group" aria-label="{{ p.name }} screens">
         {% for sc in p.screens %}
-        <img src="static/media/{{ p.id }}/shot-{{ sc.file }}.webp?v={{ media_v }}" alt="{{ sc.alt }}" width="420" height="{{ 630 if p.device == 'tablet' else 910 }}" loading="lazy" decoding="async"/>
+        <img class="{{ 'wide' if (sc.w or 420) > (sc.h or 910) else 'tall' }}" src="static/media/{{ p.id }}/shot-{{ sc.file }}.webp?v={{ media_v }}" alt="{{ sc.alt }}" width="{{ sc.w or 420 }}" height="{{ sc.h or (630 if p.device == 'tablet' else 910) }}" loading="lazy" decoding="async"/>
         {% endfor %}
       </div>
       <div class="screens-nav">
@@ -410,10 +410,20 @@
           <p class="modal-tags">{% for t in p.tech %}<span>{{ t }}</span>{% endfor %}</p>
         </div>
       </div>
-      <a href="{{ p.github }}" target="_blank" rel="noopener" class="btn btn-primary">
-        View on GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-      </a>
+      <p class="modal-links">
+        {%- for l in p.links or [] %}
+        <a href="{{ l.url }}" target="_blank" rel="noopener" class="btn btn-primary">
+          {{ l.label }}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+        {%- endfor %}
+        {%- if p.github %}
+        <a href="{{ p.github }}" target="_blank" rel="noopener" class="btn {{ 'btn-ghost' if p.links else 'btn-primary' }}">
+          View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+        {%- endif %}
+      </p>
     </div>
   </div>
 </dialog>

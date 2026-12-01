@@ -769,6 +769,28 @@ html:not(.js) .statement-text .w,
 .proj--tour.is-paused .tour-toggle .icon-pause { display: none; }
 .proj--tour.is-paused .tour-toggle .icon-play { display: block; }
 
+/* Visual: website ─ its own screenshot in a browser window */
+.vw { position: absolute; inset: 0; overflow: hidden; }
+.browser {
+  position: absolute; left: 32px; right: -48px; top: 28px; bottom: -48px;
+  border-radius: 14px; overflow: hidden;
+  background: #0d0d10;
+  box-shadow: 0 0 0 1px var(--line-2), var(--shadow);
+  transition: transform .8s var(--ease-out);
+}
+.proj:hover .browser { transform: translate(-6px, -6px); }
+.browser-bar {
+  display: flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px;
+  background: #1c1c1e; color: #a1a1a6;
+}
+.browser-bar i { width: 9px; height: 9px; border-radius: 50%; background: #3a3a3c; }
+.browser-bar span {
+  margin-left: 10px; padding: 3px 12px; border-radius: 6px;
+  background: #2c2c2e; font-size: 11px; letter-spacing: 0; white-space: nowrap;
+}
+.browser img { display: block; width: 100%; height: calc(100% - 32px); object-fit: cover; object-position: top left; }
+
 /* Visual: ANN ─ forward pass */
 .va { position: absolute; inset: 0; display: grid; place-items: center; }
 .va svg { position: relative; width: 92%; max-width: 440px; overflow: visible; }
@@ -904,12 +926,14 @@ html:not(.js) .statement-text .w,
 .screens::-webkit-scrollbar { display: none; }
 .screens img {
   flex: 0 0 auto;
-  width: 190px; height: auto; /* ratio comes from the width/height attributes */
+  height: 380px; width: auto; /* width follows the width/height attributes */
   border-radius: 26px;
   background: #111;
   box-shadow: 0 0 0 1px var(--line-2), 0 24px 50px -24px rgba(0, 0, 0, .6);
   scroll-snap-align: start;
 }
+.screens img.wide { border-radius: 14px; }
+.modal-links { display: flex; flex-wrap: wrap; gap: .75rem; }
 .screens-nav { display: flex; justify-content: flex-end; gap: .5rem; padding: 0 24px; margin-top: -14px; }
 .screens-nav .icon-btn { width: 36px; height: 36px; background: var(--glass-2); color: var(--text); }
 .screens-nav .icon-btn[aria-disabled="true"] { cursor: default; }
@@ -1193,7 +1217,8 @@ html:not(.js) .statement-text .w,
   .modal-head { padding: 48px 24px 0; }
   .modal-visual { height: 320px; margin: 28px 12px 0; }
   .screens { padding: 0 20px 30px; scroll-padding: 0 20px; gap: 12px; }
-  .screens img { width: 150px; border-radius: 20px; }
+  .screens img { height: 300px; border-radius: 20px; }
+  .screens img.wide { height: 200px; border-radius: 10px; }
   .modal-body { padding: 32px 24px 40px; }
   .modal-grid { grid-template-columns: 1fr; }
 
