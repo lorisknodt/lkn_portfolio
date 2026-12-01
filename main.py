@@ -33,7 +33,7 @@ class TextGZip(GZipMiddleware):
 
 app = FastAPI()
 app.add_middleware(TextGZip, minimum_size=1000)
-app.mount("/static", Static(directory="static"), name="static")
+app.mount("/static", Static(directory="static", html=True), name="static")  # html: folder index (live demo)
 templates = Jinja2Templates(directory="templates")
 
 data = {
@@ -81,6 +81,14 @@ data = {
             "lang": "TypeScript", "lang_color": "#3178C6",
             "highlights": ["Detection engine · Python + TypeScript", "~480 bike parks offline", "Apple Watch app", "5 languages"],
             "links": [{"label": "Visit ripida.com", "url": "https://ripida.com"}],
+            # Web export of the real app (built from the private Ripida repo, demo mode): static files only,
+            # no server, no network calls except the aerial imagery tiles of basemap.at.
+            "demo": {
+                "src": "static/ripida-demo/",
+                "note": "The real app, running in your browser with sample days at Sölden (Austria): "
+                        "lifts and trails from OpenStreetMap, rides generated. Nothing you do leaves your "
+                        "browser; only the aerial imagery is loaded, from basemap.at.",
+            },
             "type": "Mobile · Solo · 2026",
             "tour": [
                 {"id": "ready",  "title": "Ready to ride",

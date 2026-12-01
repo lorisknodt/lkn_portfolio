@@ -215,6 +215,12 @@
           <p class="proj-tagline">{{ p.tagline }}</p>
           {% if p.tour %}
           {% include "visuals/tour-list.html" %}
+          {% if p.demo %}
+          <button class="btn proj-demo" type="button" data-open="demo-{{ p.id }}" aria-haspopup="dialog">
+            Try the live demo
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+          </button>
+          {% endif %}
           {% elif loop.first %}
           <ul class="proj-hl">
             {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
@@ -411,6 +417,12 @@
         </div>
       </div>
       <p class="modal-links">
+        {%- if p.demo %}
+        <button class="btn proj-demo" type="button" data-open="demo-{{ p.id }}" aria-haspopup="dialog">
+          Try the live demo
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        </button>
+        {%- endif %}
         {%- for l in p.links or [] %}
         <a href="{{ l.url }}" target="_blank" rel="noopener" class="btn btn-primary">
           {{ l.label }}
@@ -425,6 +437,28 @@
         {%- endif %}
       </p>
     </div>
+  </div>
+</dialog>
+{% endfor %}
+
+<!-- ── Live demos: the real app in a phone frame, loaded only when opened ── -->
+{% for p in projects if p.demo %}
+<dialog class="modal demo-modal" id="demo-{{ p.id }}" aria-label="{{ p.name }} live demo" style="--pc: {{ p.accent }}">
+  <div class="demo-wrap">
+    <div class="demo-bar">
+      <span class="demo-title">{{ p.name }} <em>live demo</em></span>
+      <button class="modal-close icon-btn" type="button" data-close aria-label="Close the demo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="demo-phone">
+      {# Static app from this site. Its own CSP keeps it on this origin (plus basemap.at tiles);
+         allow: no location, camera or microphone, whatever the page asks. #}
+      <iframe class="demo-frame" title="{{ p.name }} live demo" data-src="{{ p.demo.src }}"
+              allow="geolocation 'none'; camera 'none'; microphone 'none'; clipboard-read 'none'"
+              referrerpolicy="no-referrer"></iframe>
+    </div>
+    <p class="demo-note">{{ p.demo.note }}</p>
   </div>
 </dialog>
 {% endfor %}

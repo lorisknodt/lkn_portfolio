@@ -26,6 +26,18 @@ et publie sur GitHub Pages à chaque push sur `main`.
 Les URL des fichiers sont relatives et versionnées (`?v=` = empreinte du contenu) :
 le même `dist/` fonctionne à la racine d'un domaine comme sous `/lkn_portfolio/`.
 
+## Démo en direct de Ripida
+
+`static/ripida-demo/` est l'export web de la vraie app Ripida (dépôt privé), construit en mode démo :
+park de Sölden, journées générées, aucun appel réseau hors du site sauf les images aériennes de
+basemap.at (règle CSP dans `index.html`). Pour le mettre à jour, depuis `ripida-app/mobile/` :
+
+```bash
+node scripts/build-web-demo.mjs ../../lkn_portfolio/static/ripida-demo --base /static/ripida-demo
+```
+
+La démo suppose que le site est servi à la racine du domaine (lkn-portfolio.be), pas sous un sous-dossier.
+
 ## Fonctionnalités
 
 - 🌌 Hero avec champ lumineux WebGL (shader maison, aucune librairie externe)
