@@ -102,7 +102,7 @@ data = {
                 {"id": "run",    "title": "Every run",
                  "text": "Time, vertical, speed and altitude profile, plus the official trails you rode."},
                 {"id": "season", "title": "Season",
-                 "text": "Vertical per week, best times on each trail, every day of the season."},
+                 "text": "The parks you rode on a map, vertical per week, every day of the season."},
             ],
             "screens": [
                 {"file": "ready",  "alt": "Today screen, ready to ride"},
@@ -110,7 +110,7 @@ data = {
                 {"file": "parks",  "alt": "Map of the Sölden bike park, trails colored by difficulty"},
                 {"file": "day",    "alt": "Recap of a day with its timeline"},
                 {"file": "run",    "alt": "Detail of a run with its altitude profile"},
-                {"file": "season", "alt": "Season with vertical per week and best times"},
+                {"file": "season", "alt": "Season with the map of parks ridden and vertical per week"},
                 {"file": "watch",  "alt": "Apple Watch app during a run", "w": 416, "h": 496},
             ],
         },
