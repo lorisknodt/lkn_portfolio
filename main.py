@@ -87,7 +87,7 @@ data = {
                 "src": "static/ripida-demo/",
                 "note": "The real app, running in your browser with sample days at Sölden (Austria): "
                         "lifts and trails from OpenStreetMap, rides generated. Nothing you do leaves your "
-                        "browser; only the aerial imagery is loaded, from basemap.at.",
+                        "browser; only the satellite imagery is loaded, from EOX and basemap.at.",
             },
             "type": "Mobile · Solo · 2026",
             "tour": [

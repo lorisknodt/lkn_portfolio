@@ -29,8 +29,8 @@ le même `dist/` fonctionne à la racine d'un domaine comme sous `/lkn_portfolio
 ## Démo en direct de Ripida
 
 `static/ripida-demo/` est l'export web de la vraie app Ripida (dépôt privé), construit en mode démo :
-park de Sölden, journées générées, aucun appel réseau hors du site sauf les images aériennes de
-basemap.at (règle CSP dans `index.html`). Pour le mettre à jour, depuis `ripida-app/mobile/` :
+park de Sölden, journées générées, aucun appel réseau hors du site sauf les images satellite
+(EOX Sentinel-2 cloudless 2016 et orthophoto basemap.at, règle CSP dans `index.html`). Pour le mettre à jour, depuis `ripida-app/mobile/` :
 
 ```bash
 node scripts/build-web-demo.mjs ../../lkn_portfolio/static/ripida-demo --base /static/ripida-demo
