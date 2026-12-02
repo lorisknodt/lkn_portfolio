@@ -348,12 +348,50 @@ def asset_version(folder: Path) -> str:
     return _content_hash(folder, signature)
 
 
+TEMPLATES_DIR = Path(__file__).parent / "templates"
+
+
+def content_security_policy() -> str:
+    """Security rules of the page (a <meta> tag: GitHub Pages cannot send headers).
+
+    Everything comes from this site; no other server. The one inline script (theme set before
+    first paint) is allowed by its hash, computed here so the rule follows any edit of it.
+    Inline style attributes are allowed (per-project colours), inline <style> blocks are not.
+    The Ripida demo in its iframe has its own, separate rules.
+    """
+    import base64
+    import re
+    page = (TEMPLATES_DIR / "index.html").read_text(encoding="utf-8")
+    scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+    hashes = " ".join(
+        "'sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() + "'"
+        for s in scripts
+    )
+    return "; ".join([
+        "default-src 'none'",
+        f"script-src 'self' {hashes}",
+        "style-src 'self'",
+        "style-src-attr 'unsafe-inline'",
+        "img-src 'self' data:",
+        "media-src 'self'",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "frame-src 'self'",
+        "manifest-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'none'",
+        "upgrade-insecure-requests",
+    ])
+
+
 def view_data() -> dict:
     """Derive the small presentation helpers the template needs from `data`."""
     before, hl, after = data["tagline"].partition(data["tagline_highlight"])
     return {
         **data,
         "tagline_parts": (before, hl, after),
+        "csp": content_security_policy(),
         "statement_words": [
             {"text": w.strip("*"), "hl": w.startswith("*")}
             for w in data["statement"].split()
