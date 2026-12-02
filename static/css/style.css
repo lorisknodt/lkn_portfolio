@@ -1338,3 +1338,27 @@ html:not(.js) .statement-text .w,
   clip-path: inset(0 round 15.3% / 7.04%);
 }
 
+/* CLM tablet: a generic tablet of the same family (metal edge, black bezel, small front
+   camera, CLM's violet rim light), rendered once from a 3D model like the phone. */
+.proj--tablet {
+  --sw: calc(var(--w) / 1.136);                    /* screen width inside the frame */
+  --dev-h: calc(var(--sw) * var(--ratio) * 1.090667);
+}
+.proj--tablet .phone {
+  width: var(--sw); height: calc(var(--sw) * var(--ratio));
+  padding: 0; background: none; box-shadow: none;
+  border-radius: 5% / 3.3333%;
+}
+.proj--tablet .phone::before { content: none; }
+.proj--tablet .phone::after {
+  content: ""; position: absolute; z-index: 1;
+  left: -6.8%; top: -4.5333%; width: 113.6%; height: 109.0667%;
+  background: url("../media/tablet-frame.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45));
+  pointer-events: none;
+}
+.proj--tablet .phone-screen {
+  border-radius: 5% / 3.3333%;
+  clip-path: inset(0 round 5% / 3.3333%);
+}
+
