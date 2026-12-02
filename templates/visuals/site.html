@@ -1,0 +1,8 @@
+{# Website project — its own screenshot in a minimal browser window. #}
+<div class="vw">
+  <div class="v-glow"></div>
+  <div class="browser">
+    <div class="browser-bar"><i></i><i></i><i></i><span>{{ p.site.url }}</span></div>
+    <img src="static/media/{{ p.id }}/shot-{{ p.site.cover }}.webp?v={{ media_v }}" alt="" width="1280" height="800" loading="lazy" decoding="async"/>
+  </div>
+</div>

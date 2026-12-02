@@ -157,8 +157,10 @@ function onScroll() {
     const span  = start + (sr.height - vh) * 0.8;
     const p     = clamp((start - sr.top) / span);
     const n     = words.length;
+    // dimmed words stay readable (3:1 or more): level set per theme in CSS (--w-dim)
+    const dim   = parseFloat(getComputedStyle(statement).getPropertyValue('--w-dim')) || 0.4;
     words.forEach((w, i) => {
-      w.style.opacity = (0.15 + 0.85 * clamp(p * n - i)).toFixed(3);
+      w.style.opacity = (dim + (1 - dim) * clamp(p * n - i)).toFixed(3);
     });
   }
 
@@ -382,9 +384,12 @@ document.querySelectorAll('[data-open]').forEach(btn => {
     const dlg = document.getElementById(btn.dataset.open);
     if (!dlg || dlg.open) return;
     lastTrigger = btn;
+    dlg.trigger = btn; // a demo opens on top of a project dialog: give focus back to the right button
     lockScroll();
     dlg.showModal();
     dlg.scrollTop = 0;
+    // live demo: load the app only now (a few MB), fresh each time
+    dlg.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; });
   });
 });
 
@@ -392,7 +397,13 @@ document.querySelectorAll('dialog.modal').forEach(dlg => {
   // However the dialog ends up closed (animation, Esc, back gesture), clean up here.
   dlg.addEventListener('close', () => {
     dlg.classList.remove('closing');
-    lastTrigger?.focus({ preventScroll: true });
+    // unload a live demo (timers, memory): a fresh iframe without src replaces it
+    dlg.querySelectorAll('iframe[data-src]').forEach(f => {
+      const fresh = f.cloneNode();
+      fresh.removeAttribute('src');
+      f.replaceWith(fresh);
+    });
+    (dlg.trigger ?? lastTrigger)?.focus({ preventScroll: true });
     unlockScroll();
   });
   dlg.addEventListener('cancel', e => { e.preventDefault(); closeDialog(dlg); });
@@ -403,6 +414,12 @@ document.querySelectorAll('dialog.modal').forEach(dlg => {
   dlg.addEventListener('click', e => {
     if ((e.target === dlg && pressedBackdrop) || e.target.closest('[data-close]')) closeDialog(dlg);
   });
+});
+
+// Live demo: Escape pressed inside the app (it has the focus) closes it too.
+addEventListener('message', e => {
+  if (e.origin !== location.origin || e.data?.type !== 'demo-escape') return;
+  document.querySelectorAll('dialog.demo-modal[open]').forEach(closeDialog);
 });
 
 // ── Copy email ───────────────────────────────────────────

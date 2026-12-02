@@ -33,7 +33,7 @@ class TextGZip(GZipMiddleware):
 
 app = FastAPI()
 app.add_middleware(TextGZip, minimum_size=1000)
-app.mount("/static", Static(directory="static"), name="static")
+app.mount("/static", Static(directory="static", html=True), name="static")  # html: folder index (live demo)
 templates = Jinja2Templates(directory="templates")
 
 data = {
@@ -64,6 +64,58 @@ data = {
         {"category": "Vision & VR",             "techs": ["Computer Vision", "Unity", "VR", "C#"]},
     ],
     "projects": [
+        {
+            "id": "ripida",
+            "visual": "ripida", "accent": "#00E5FF",
+            "name": "Ripida",
+            "tagline": "Bike park days, split into runs and lifts on their own.",
+            "description": (
+                "A mobile app for downhill riders in bike parks. Strava mixes chairlifts and descents; "
+                "Ripida cuts a day into runs, lifts, shuttles, pushes and breaks on its own, phone in the pocket, "
+                "even with no signal. Detection engine written in Python and ported to TypeScript with "
+                "equivalence tests, Expo app with background GPS and SQLite, a SwiftUI Apple Watch app, offline "
+                "maps of nearly 480 European bike parks built from OpenStreetMap and served from Cloudflare, "
+                "and a website in five languages."
+            ),
+            "tech": ["React Native · Expo", "TypeScript", "Python", "SwiftUI", "SQLite", "OpenStreetMap", "Cloudflare Workers"],
+            "lang": "TypeScript", "lang_color": "#3178C6",
+            "highlights": ["Detection engine · Python + TypeScript", "~480 bike parks offline", "Apple Watch app", "5 languages"],
+            "links": [{"label": "Visit ripida.com", "url": "https://ripida.com"}],
+            # Web export of the app (built from the private Ripida repo, demo mode): static files only,
+            # no server, no network calls except the aerial imagery tiles of basemap.at.
+            "demo": {
+                "src": "static/ripida-demo/",
+                "note": "A web version built from the app's own code: same features, sample days at "
+                        "Sölden (Austria). It looks a little different from the phone app (maps, tab bar). "
+                        "Nothing you do leaves your browser; only the satellite imagery is loaded, from EOX "
+                        "and basemap.at.",
+                "short": "Web version · looks a little different from the phone app",
+            },
+            "type": "Mobile · Solo · 2026",
+            "tour": [
+                {"id": "ready",  "title": "Ready to ride",
+                 "text": "Start the day and put the phone in your pocket. Ripida does the rest, even with no signal."},
+                {"id": "live",   "title": "Live detection",
+                 "text": "Runs and lifts are told apart as you ride: run count, vertical down, time on the bike."},
+                {"id": "parks",  "title": "Park maps",
+                 "text": "Offline maps of the bike park from OpenStreetMap, trails colored by difficulty, a sheet per trail."},
+                {"id": "day",    "title": "Day recap",
+                 "text": "The whole day on a timeline: runs, lifts, pushes and breaks, each run on the map."},
+                {"id": "run",    "title": "Every run",
+                 "text": "Time, vertical, speed and altitude profile, plus the official trails you rode."},
+                {"id": "season", "title": "Season",
+                 "text": "The parks you rode on a map, vertical per week, every day of the season."},
+            ],
+            "screens": [
+                {"file": "ready",  "alt": "Today screen, ready to ride"},
+                {"file": "live",   "alt": "Live screen during a run"},
+                {"file": "parks",  "alt": "Map of the Sölden bike park, trails colored by difficulty"},
+                {"file": "day",    "alt": "Recap of a day with its timeline"},
+                {"file": "run",    "alt": "Detail of a run with its altitude profile"},
+                {"file": "season", "alt": "Season with the map of parks ridden and vertical per week"},
+                {"file": "watch",  "alt": "Apple Watch app during a run", "w": 416, "h": 496},
+            ],
+        },
         {
             "id": "feastly",
             "visual": "feastly", "accent": "#FE7603",
@@ -140,6 +192,58 @@ data = {
                 {"file": "success",  "alt": "Payment confirmed screen"},
                 {"file": "orders",   "alt": "Order history with delivery statuses"},
                 {"file": "cancel",   "alt": "Order detail with the cancel confirmation"},
+            ],
+        },
+        {
+            "id": "kilomo",
+            "visual": "site", "accent": "#FFB547",
+            "name": "Kilomo",
+            "tagline": "Every business trip, already logged.",
+            "description": (
+                "Website and waitlist for an upcoming mileage log app for Belgium and France: trips recorded "
+                "on the phone, the right official rate applied at the end of the month. A fully static Astro "
+                "site, a waitlist on Cloudflare Pages Functions with a D1 database in the EU, self-hosted fonts "
+                "and no third-party service, a mileage simulator and SEO guides where every figure is sourced. "
+                "Lighthouse on mobile: performance 100."
+            ),
+            "tech": ["Astro", "JavaScript", "Cloudflare Pages", "Cloudflare D1", "SEO"],
+            "lang": "Astro", "lang_color": "#FF5D01",
+            "highlights": ["Lighthouse 100 on mobile", "EU-hosted waitlist", "Sourced SEO guides", "Mileage simulator"],
+            "links": [{"label": "Visit kilomo.eu", "url": "https://kilomo.eu"}],
+            "type": "Web · Solo · 2026",
+            "site": {"url": "kilomo.eu", "cover": "hero"},
+            "screens": [
+                {"file": "hero",      "alt": "Kilomo home page", "w": 1280, "h": 800},
+                {"file": "mobile",    "alt": "Kilomo home page on a phone", "w": 420, "h": 908},
+                {"file": "simulator", "alt": "Mileage simulator", "w": 1280, "h": 800},
+                {"file": "pricing",   "alt": "Pricing section", "w": 1280, "h": 800},
+                {"file": "guide",     "alt": "Guide to the Belgian mileage allowance", "w": 1280, "h": 800},
+            ],
+        },
+        {
+            "id": "homeweb",
+            "visual": "site", "accent": "#7FB2FF",
+            "name": "home-web",
+            "tagline": "A PLC-controlled house, run from the phone.",
+            "description": (
+                "A web interface for a house driven by a Beckhoff PLC, replacing SMS commands. Each floor is an "
+                "interactive plan with lights, doors, windows, shutters and detectors live; the server reads the "
+                "controller every second, and every command is a short pulse checked against a rules file the "
+                "page cannot change. Two roles, plan editing from the page with 100 versions of history, a "
+                "12-month log, and nothing exposed to the Internet: HTTPS only through Tailscale."
+            ),
+            "tech": ["Python", "FastAPI", "pyads · Beckhoff ADS", "JavaScript", "Tailscale", "systemd"],
+            "lang": "Python", "lang_color": "#3572A5",
+            "highlights": ["Live state every second", "Safe pulse commands", "Plan editor + history", "Not exposed to the Internet"],
+            "github": "https://github.com/lorisknodt/home-web",
+            "type": "Web · IoT · Solo · 2026",
+            "site": {"url": "home-web · demo mode", "cover": "desktop"},
+            "screens": [
+                {"file": "desktop",    "alt": "Ground floor plan with lights on", "w": 1280, "h": 800},
+                {"file": "phone",      "alt": "House, lights, actions and a window sheet on phones", "w": 1280, "h": 682},
+                {"file": "phone-dark", "alt": "The same screens in dark theme", "w": 1280, "h": 682},
+                {"file": "edit",       "alt": "Edit mode: adding a device on the plan", "w": 1280, "h": 800},
+                {"file": "logs",       "alt": "Log of logins, commands and doors", "w": 1280, "h": 800},
             ],
         },
         {
@@ -244,12 +348,50 @@ def asset_version(folder: Path) -> str:
     return _content_hash(folder, signature)
 
 
+TEMPLATES_DIR = Path(__file__).parent / "templates"
+
+
+def content_security_policy() -> str:
+    """Security rules of the page (a <meta> tag: GitHub Pages cannot send headers).
+
+    Everything comes from this site; no other server. The one inline script (theme set before
+    first paint) is allowed by its hash, computed here so the rule follows any edit of it.
+    Inline style attributes are allowed (per-project colours), inline <style> blocks are not.
+    The Ripida demo in its iframe has its own, separate rules.
+    """
+    import base64
+    import re
+    page = (TEMPLATES_DIR / "index.html").read_text(encoding="utf-8")
+    scripts = re.findall(r"<script>(.*?)</script>", page, re.S)
+    hashes = " ".join(
+        "'sha256-" + base64.b64encode(hashlib.sha256(s.encode("utf-8")).digest()).decode() + "'"
+        for s in scripts
+    )
+    return "; ".join([
+        "default-src 'none'",
+        f"script-src 'self' {hashes}",
+        "style-src 'self'",
+        "style-src-attr 'unsafe-inline'",
+        "img-src 'self' data:",
+        "media-src 'self'",
+        "font-src 'self'",
+        "connect-src 'self'",
+        "frame-src 'self'",
+        "manifest-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'none'",
+        "upgrade-insecure-requests",
+    ])
+
+
 def view_data() -> dict:
     """Derive the small presentation helpers the template needs from `data`."""
     before, hl, after = data["tagline"].partition(data["tagline_highlight"])
     return {
         **data,
         "tagline_parts": (before, hl, after),
+        "csp": content_security_policy(),
         "statement_words": [
             {"text": w.strip("*"), "hl": w.startswith("*")}
             for w in data["statement"].split()
