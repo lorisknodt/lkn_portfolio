@@ -26,7 +26,7 @@ et publie sur GitHub Pages à chaque push sur `main`.
 Les URL des fichiers sont relatives et versionnées (`?v=` = empreinte du contenu) :
 le même `dist/` fonctionne à la racine d'un domaine comme sous `/lkn_portfolio/`.
 
-## Démo en direct de Ripida
+## Démo web de Ripida
 
 `static/ripida-demo/` est l'export web de la vraie app Ripida (dépôt privé), construit en mode démo :
 park de Sölden, journées générées, aucun appel réseau hors du site sauf les images satellite

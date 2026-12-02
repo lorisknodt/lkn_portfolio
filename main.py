@@ -81,13 +81,15 @@ data = {
             "lang": "TypeScript", "lang_color": "#3178C6",
             "highlights": ["Detection engine · Python + TypeScript", "~480 bike parks offline", "Apple Watch app", "5 languages"],
             "links": [{"label": "Visit ripida.com", "url": "https://ripida.com"}],
-            # Web export of the real app (built from the private Ripida repo, demo mode): static files only,
+            # Web export of the app (built from the private Ripida repo, demo mode): static files only,
             # no server, no network calls except the aerial imagery tiles of basemap.at.
             "demo": {
                 "src": "static/ripida-demo/",
-                "note": "The real app, running in your browser with sample days at Sölden (Austria): "
-                        "lifts and trails from OpenStreetMap, rides generated. Nothing you do leaves your "
-                        "browser; only the satellite imagery is loaded, from EOX and basemap.at.",
+                "note": "A web version built from the app's own code: same features, sample days at "
+                        "Sölden (Austria). It looks a little different from the phone app (maps, tab bar). "
+                        "Nothing you do leaves your browser; only the satellite imagery is loaded, from EOX "
+                        "and basemap.at.",
+                "short": "Web version · looks a little different from the phone app",
             },
             "type": "Mobile · Solo · 2026",
             "tour": [

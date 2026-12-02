@@ -1304,6 +1304,7 @@ html:not(.js) .statement-text .w,
   }
   .demo-title { display: block; font-weight: 600; color: #f4f4f2; }
   .demo-title em { font-style: normal; font-weight: 400; color: #9ea3ab; }
+  .demo-title small { display: block; font-size: .75rem; font-weight: 400; color: #9ea3ab; }
   .demo-modal .modal-close { position: static; }
   .demo-phone { flex: 1; width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; }
   .demo-phone::after { display: none; }
