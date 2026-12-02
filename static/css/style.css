@@ -1272,17 +1272,21 @@ html:not(.js) .statement-text .w,
 .demo-title { display: none; }
 .demo-modal .modal-close { position: fixed; top: 20px; right: 20px; margin: 0; }
 .demo-phone {
-  --bezel: 11px;
-  height: min(866px, calc(100dvh - 120px));
-  aspect-ratio: 412 / 866; /* 390 × 844 screen + bezel */
-  padding: var(--bezel);
-  border-radius: 56px;
-  background: #1c1c1e;
-  box-shadow: inset 0 0 0 1.5px #3a3a3c, 0 0 0 1px rgba(0, 0, 0, .6), 0 50px 120px -20px rgba(0, 0, 0, .7);
+  position: relative;
+  height: min(800px, calc(100dvh - 150px)); /* the frame adds ~3 % above and below */
+  aspect-ratio: 600 / 1304;
+  border-radius: 15.3% / 7.04%;
+}
+.demo-phone::after { /* the generic phone around the app (same image as the tour phones) */
+  content: ""; position: absolute; z-index: 1;
+  left: -5.8824%; top: -2.774%; width: 111.7647%; height: 105.548%;
+  background: url("../media/phone-frame.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .55));
+  pointer-events: none;
 }
 .demo-frame {
   display: block; width: 100%; height: 100%;
-  border: 0; border-radius: 45px;
+  border: 0; border-radius: 15.3% / 7.04%;
   background: #0E0F11;
   color-scheme: dark; /* same as the app: no white page while it loads */
 }
@@ -1301,8 +1305,33 @@ html:not(.js) .statement-text .w,
   .demo-title { display: block; font-weight: 600; color: #f4f4f2; }
   .demo-title em { font-style: normal; font-weight: 400; color: #9ea3ab; }
   .demo-modal .modal-close { position: static; }
-  .demo-phone { flex: 1; width: 100%; height: auto; aspect-ratio: auto; padding: 0; border-radius: 0; box-shadow: none; background: none; }
+  .demo-phone { flex: 1; width: 100%; height: auto; aspect-ratio: auto; border-radius: 0; }
+  .demo-phone::after { display: none; }
   .demo-frame { border-radius: 0; }
   .demo-note { display: none; }
+}
+
+/* ── Tour phones: the generic phone of ripida.com ─────────
+   A fixed image rendered once from the site's 3D model (no brand, no notch), with a
+   transparent screen laid over the recordings. Same placement as on ripida.com. */
+.proj--tour:not(.proj--tablet) {
+  --sw: calc(var(--w) / 1.117647);                 /* screen width inside the frame */
+  --dev-h: calc(var(--sw) * var(--ratio) * 1.05548); /* frame height */
+}
+.proj--tour:not(.proj--tablet) .phone {
+  width: var(--sw); height: calc(var(--sw) * var(--ratio));
+  padding: 0; background: none; box-shadow: none;
+  border-radius: 15.3% / 7.04%;
+}
+.proj--tour:not(.proj--tablet) .phone::after {
+  content: ""; position: absolute; z-index: 1;
+  left: -5.8824%; top: -2.774%; width: 111.7647%; height: 105.548%;
+  background: url("../media/phone-frame.webp") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45));
+  pointer-events: none;
+}
+.proj--tour:not(.proj--tablet) .phone-screen {
+  border-radius: 15.3% / 7.04%;
+  clip-path: inset(0 round 15.3% / 7.04%);
 }
 
