@@ -205,7 +205,7 @@
       {% for p in projects %}
       <article class="proj proj--{{ p.visual }}
         {%- if p.tour or loop.first %} proj--featured{% endif %}
-        {%- if p.tour %} proj--tour{% if p.device == 'tablet' %} proj--tablet{% endif %}{% if loop.index is even %} proj--flip{% endif %}{% endif %} spot reveal" style="--pc: {{ p.accent }}"{% if p.tour %} data-tour{% endif %}>
+        {%- if p.tour %} proj--tour{% if p.device == 'tablet' %} proj--tablet{% endif %}{% if loop.index is even %} proj--flip{% endif %}{% endif %} spot reveal" style="--pc: {{ p.accent }}" data-project="{{ p.id }}"{% if p.tour %} data-tour{% endif %}>
         <div class="proj-text">
           <p class="proj-type">{{ p.type }}</p>
           <h3 class="proj-name">{{ p.name }}</h3>
