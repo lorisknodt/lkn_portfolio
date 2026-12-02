@@ -45,8 +45,10 @@
   --line-2:   rgba(255, 255, 255, .16);
   --text:     #f5f5f7;
   --text-2:   #a1a1a6;
-  --text-3:   #6e6e73;
+  --text-3:   #86868b;   /* 4.5:1 or more on the page and cards (WCAG AA) */
   --accent:   #2997ff;
+  --accent-fill: #0071e3; /* filled buttons with white text: 4.7:1 */
+  --w-dim:    .4;        /* statement words before they light up: 3:1 or more */
   --glass:    rgba(16, 16, 18, .72);
   --glass-2:  rgba(255, 255, 255, .08);
   --spot:     rgba(255, 255, 255, .07);
@@ -64,8 +66,10 @@
   --line-2:   rgba(0, 0, 0, .14);
   --text:     #1d1d1f;
   --text-2:   #6e6e73;
-  --text-3:   #86868b;
+  --text-3:   #6e6e73;
   --accent:   #0071e3;
+  --accent-fill: #0071e3;
+  --w-dim:    .5;
   --glass:    rgba(255, 255, 255, .72);
   --glass-2:  rgba(0, 0, 0, .05);
   --spot:     rgba(0, 0, 0, .035);
@@ -109,7 +113,7 @@ svg { display: block; }
 .skip-link {
   position: fixed; top: 8px; left: 8px; z-index: 200;
   padding: .6rem 1rem; border-radius: 999px;
-  background: var(--accent); color: #fff; font-size: .875rem; font-weight: 500;
+  background: var(--accent-fill); color: #fff; font-size: .875rem; font-weight: 500;
   transform: translateY(-200%);
   transition: transform .2s var(--ease);
 }
@@ -142,8 +146,8 @@ svg { display: block; }
 .btn svg { width: 16px; height: 16px; transition: transform .3s var(--ease-out); }
 .btn:hover svg { transform: translateX(2px); }
 .btn:active { transform: scale(.97); }
-.btn-primary { background: var(--accent); color: #fff; }
-.btn-primary:hover { background: color-mix(in srgb, var(--accent) 88%, #fff); }
+.btn-primary { background: var(--accent-fill); color: #fff; }
+.btn-primary:hover { background: color-mix(in srgb, var(--accent-fill) 90%, #000); }
 .btn-ghost {
   background: var(--glass-2);
   color: var(--text);
@@ -204,11 +208,11 @@ svg { display: block; }
   height: 30px; padding: 0 .95rem;
   display: inline-flex; align-items: center;
   border-radius: 999px;
-  background: var(--accent); color: #fff;
+  background: var(--accent-fill); color: #fff;
   font-size: .8125rem; font-weight: 500;
   transition: transform .3s var(--ease-spring), background-color .2s;
 }
-.nav-cta:hover { background: color-mix(in srgb, var(--accent) 88%, #fff); }
+.nav-cta:hover { background: color-mix(in srgb, var(--accent-fill) 90%, #000); }
 .nav-cta:active { transform: scale(.95); }
 
 .icon-sun, .icon-moon { transition: transform .5s var(--ease-out); }
@@ -399,7 +403,7 @@ svg { display: block; }
   letter-spacing: -.04em;
   line-height: 1.08;
 }
-.statement-text .w { opacity: .15; transition: opacity .15s linear; }
+.statement-text .w { opacity: var(--w-dim); transition: opacity .15s linear; }
 html:not(.js) .statement,
 .reduced .statement { height: auto; padding: 8rem 0; }
 html:not(.js) .statement-sticky,
@@ -577,7 +581,7 @@ html:not(.js) .statement-text .w,
   transition: transform .4s var(--ease-spring), background-color .2s, color .2s;
 }
 .tile-arrow svg { width: 16px; height: 16px; }
-.tile--gh:hover .tile-arrow { transform: rotate(45deg) scale(1.08); background: var(--accent); color: #fff; }
+.tile--gh:hover .tile-arrow { transform: rotate(45deg) scale(1.08); background: var(--accent-fill); color: #fff; }
 
 /* ── Projects ───────────────────────────────────────────── */
 .projects {

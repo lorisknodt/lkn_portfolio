@@ -157,8 +157,10 @@ function onScroll() {
     const span  = start + (sr.height - vh) * 0.8;
     const p     = clamp((start - sr.top) / span);
     const n     = words.length;
+    // dimmed words stay readable (3:1 or more): level set per theme in CSS (--w-dim)
+    const dim   = parseFloat(getComputedStyle(statement).getPropertyValue('--w-dim')) || 0.4;
     words.forEach((w, i) => {
-      w.style.opacity = (0.15 + 0.85 * clamp(p * n - i)).toFixed(3);
+      w.style.opacity = (dim + (1 - dim) * clamp(p * n - i)).toFixed(3);
     });
   }
 
